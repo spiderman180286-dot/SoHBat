@@ -12,6 +12,8 @@ from config import settings
 from database.connection import init_db
 from services import proxy
 
+from flask import Flask, request, jsonify
+
 
 async def main() -> None:
     os.makedirs("logs", exist_ok=True)
