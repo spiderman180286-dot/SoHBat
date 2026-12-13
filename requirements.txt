@@ -1,4 +1,7 @@
-from flask import Flask, request, jsonify
+
+requests
+flask
+
 
 aiogram>=3.20,<4.0
 python-dotenv>=1.0
