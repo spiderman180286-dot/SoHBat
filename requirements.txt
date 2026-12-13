@@ -1,8 +1,5 @@
-
 requests
 flask
-
-
 aiogram>=3.20,<4.0
 python-dotenv>=1.0
 sqlalchemy[asyncio]>=2.0
