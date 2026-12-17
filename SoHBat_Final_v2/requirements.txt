@@ -1,6 +1,0 @@
-flask
-requests
-aiohttp>=3.9,<4
-aiohttp-socks>=0.8,<1
-cryptography>=42,<52
-python-dotenv>=1,<2
