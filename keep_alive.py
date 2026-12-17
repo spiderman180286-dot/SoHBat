@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import os
 import time
 import threading
@@ -68,19 +71,8 @@ def run_web_server_if_needed():
         pass
 
 def run_original_app():
-    candidates = ["app.py", "main.py", "bot.py", "index.py", "server.py", "run.py"]
-    this_file = os.path.abspath(__file__)
-    for fname in candidates:
-        fpath = os.path.join(os.getcwd(), fname)
-        if os.path.abspath(fpath) == this_file:
-            continue
-        if os.path.exists(fpath):
-            with open(fpath, "r", encoding="utf-8") as f:
-                code = compile(f.read(), fpath, 'exec')
-                exec(code, {"__name__": "__main__", "__file__": fpath})
-            return
-    while True:
-        time.sleep(3600)
+    subprocess.run([sys.executable, "-m", "sohbat"], check=True)
+
 
 if __name__ == "__main__":
     threading.Thread(target=ping_loop, daemon=True).start()
