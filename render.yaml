@@ -1,0 +1,29 @@
+services:
+  - type: worker
+    name: sohbat-bot
+    runtime: python
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: python keep_alive.py
+    autoDeployTrigger: commit
+    disk:
+      name: sohbat-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: MAIN_BOT_TOKEN
+        sync: false
+      - key: OWNER_IDS
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/sohbat.sqlite3
+      - key: TELEGRAM_PROXY
+        value: ""
+      - key: MAX_BOTS_PER_USER
+        value: "3"
+      - key: MAX_ACTIVE_CHILD_BOTS
+        value: "75"
+      - key: DELETE_WEBHOOK_ON_START
+        value: "false"
